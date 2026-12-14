@@ -1,0 +1,19 @@
+name: C++ Build and Test CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ project
+        run: g++ -Wall -Wextra validator.cpp test_main.cpp -o test_app
+
+      - name: Run automated tests
+        run: ./test_app
